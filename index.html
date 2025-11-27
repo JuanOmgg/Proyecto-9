@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tooltip Bonito</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #eaeaea;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        background: white;
+        border: 3px solid black;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+    }
+
+    .nav-item {
+        position: relative;
+        font-size: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .tooltip {
+        position: absolute;
+        bottom: 130%;
+        left: 50%;
+        transform: translateX(-50%) scale(0.8);
+        background: white;
+        border: 2px solid black;
+        padding: 8px 12px;
+        border-radius: 8px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .3s ease, transform .3s ease;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        font-size: 14px;
+    }
+
+    /* Flechita */
+    .tooltip::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 8px;
+        border-style: solid;
+        border-color: black transparent transparent transparent;
+    }
+
+    .nav-item:hover .tooltip {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="nav-item">
+            Inicio
+            <span class="tooltip">Ir a la página principal</span>
+        </div>
+
+        <div class="nav-item">
+            Productos
+            <span class="tooltip">Ver nuestros productos</span>
+        </div>
+
+        <div class="nav-item">
+            Contacto
+            <span class="tooltip">Habla con nosotros</span>
+        </div>
+    </nav>
+</div>
+
+</body>
+</html>
